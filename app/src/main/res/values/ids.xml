@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tvWelcomeBack" type="id" />
+    <item name="tvEmailLabel" type="id" />
+    <item name="tilEmail" type="id" />
+    <item name="tvPasswordLabel" type="id" />
+    <item name="tilPassword" type="id" />
+    <item name="cbRememberMe" type="id" />
+    <item name="btnLogin" type="id" />
+    <item name="tvDivider" type="id" />
+    <item name="viewDividerLeft" type="id" />
+    <item name="viewDividerRight" type="id" />
+    <item name="btnApple" type="id" />
+    <item name="tvCreateAccount" type="id" />
+    <item name="tvSignUpPrompt" type="id" />
+    <item name="tvSignUpLink" type="id" />
+</resources>
