@@ -1,0 +1,5 @@
+com.example.pocketwise.test.app-core-1.7.0-0 C:\Users\L24X15W09\.gradle\caches\transforms-3\8fa58daea9dfb0a48c2432236c68b36d\transformed\core-1.7.0\res
+com.example.pocketwise.test.app-androidTest-1 C:\Users\L24X15W09\Documents\Pocketwise\app\build\generated\res\resValues\androidTest\debug
+com.example.pocketwise.test.app-mergeDebugAndroidTestResources-2 C:\Users\L24X15W09\Documents\Pocketwise\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.pocketwise.test.app-mergeDebugAndroidTestResources-3 C:\Users\L24X15W09\Documents\Pocketwise\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.pocketwise.test.app-debugAndroidTest-4 C:\Users\L24X15W09\Documents\Pocketwise\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

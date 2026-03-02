@@ -1,0 +1,3 @@
+com.example.pocketwise.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme
