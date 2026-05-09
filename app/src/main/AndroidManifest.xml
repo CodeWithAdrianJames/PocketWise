@@ -4,8 +4,6 @@
     <application
         android:name="com.android.pocketwise.app.PocketWise"
         android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -13,21 +11,20 @@
         android:theme="@style/Theme.CustomApplication"
         tools:targetApi="31">
 
-        <activity
-            android:name="com.android.pocketwise.screens.profile.ProfileActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.android.pocketwise.screens.dashboard.DashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.android.pocketwise.screens.login.LoginActivity"
+        <activity android:name="com.android.pocketwise.screens.login.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name="com.android.pocketwise.screens.login.register.RegisterActivity"
+            android:exported="false" />
+        <activity android:name="com.android.pocketwise.screens.login.dashboard.DashboardActivity"
+            android:exported="false" />
+        <activity android:name="com.android.pocketwise.screens.login.profile.ProfileActivity"
+            android:exported="false" />
+
     </application>
 </manifest>

@@ -1,69 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#1A1A2E"
     android:fillViewport="true">
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp">
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:paddingTop="40dp">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Name"
-            android:textColor="#555555"
-            android:layout_marginBottom="4dp"
-            tools:ignore="HardcodedText" />
+            android:text="My Profile"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="28dp" />
 
+        <!-- First Name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="First Name"
+            android:textColor="#9CA3AF"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp" />
         <EditText
-            android:id="@+id/profileName"
+            android:id="@+id/etFirstName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:enabled="false"
-            android:hint="Username"
-            android:importantForAutofill="no"
+            android:hint="First Name"
             android:inputType="textPersonName"
-            android:textColor="#000000"
-            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6B7280"
+            android:background="#16213E"
+            android:padding="12dp"
             android:layout_marginBottom="16dp" />
 
+        <!-- Last Name -->
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Last Name"
+            android:textColor="#9CA3AF"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp" />
+        <EditText
+            android:id="@+id/etLastName"
             android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Last Name"
+            android:inputType="textPersonName"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6B7280"
+            android:background="#16213E"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Email (read-only) -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Email"
-            android:textColor="#555555"
-            android:layout_marginBottom="4dp"
-            tools:ignore="HardcodedText" />
-
+            android:textColor="#9CA3AF"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp" />
         <EditText
-            android:id="@+id/profileEmail"
+            android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:enabled="false"
             android:hint="Email Address"
-            android:importantForAutofill="no"
             android:inputType="textEmailAddress"
-            android:textColor="#000000"
-            android:textSize="16sp"
-            android:layout_marginBottom="32dp" />
+            android:enabled="false"
+            android:textColor="#6B7280"
+            android:textColorHint="#6B7280"
+            android:background="#16213E"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
 
+        <!-- Weekly Budget -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Weekly Budget (₱)"
+            android:textColor="#9CA3AF"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp" />
+        <EditText
+            android:id="@+id/etWeeklyBudget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. 500.00"
+            android:inputType="numberDecimal"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6B7280"
+            android:background="#16213E"
+            android:padding="12dp"
+            android:layout_marginBottom="28dp" />
+
+        <!-- Progress indicator -->
+        <ProgressBar
+            android:id="@+id/profileProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Save Button -->
         <Button
+            android:id="@+id/btnSaveProfile"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="SAVE CHANGES"
+            android:background="@drawable/button_background"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Back -->
+        <TextView
             android:id="@+id/backBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="Back to Dashboard"
-            android:textSize="16sp"
+            android:text="← Back to Dashboard"
+            android:gravity="center"
+            android:textColor="#9CA3AF"
             android:padding="12dp"
-            android:background="@drawable/button_background"
-            tools:ignore="HardcodedText" />
+            android:layout_marginBottom="12dp" />
+
+        <!-- Logout -->
+        <Button
+            android:id="@+id/btnLogoutProfile"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="LOGOUT"
+            android:backgroundTint="#7F1D1D"
+            android:textColor="#FCA5A5"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>
