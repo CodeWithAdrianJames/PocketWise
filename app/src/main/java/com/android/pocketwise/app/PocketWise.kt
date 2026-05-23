@@ -1,22 +1,15 @@
 package com.android.pocketwise.app
 
 import android.app.Application
-import android.util.Log
-import com.android.pocketwise.data.models.UserInfo
+import com.android.pocketwise.data.local.PrefsManager
 
 class PocketWise : Application() {
-    val username = "admin"
-    val password = "123456"
 
-    private var userInfo = UserInfo()
+    lateinit var prefsManager: PrefsManager
+        private set
 
     override fun onCreate() {
         super.onCreate()
-        Log.e("PocketWiseApp", "onCreate() - Application Initialized")
-    }
-    fun getUserInfo(): UserInfo = this.userInfo
-
-    fun setUserInfo(userInfo: UserInfo) {
-        this.userInfo = userInfo
+        prefsManager = PrefsManager(this)
     }
 }

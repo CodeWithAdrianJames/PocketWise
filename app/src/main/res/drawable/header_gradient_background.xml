@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deep forest gradient for the hero header.
+    Three stops: very dark forest → rich mid-green → slightly lighter.
+    The diagonal angle (150°) gives a dynamic sense of depth.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#122610"
+        android:centerColor="#1E3E1A"
+        android:endColor="#2B5526"
+        android:angle="150"
+        android:type="linear" />
+</shape>

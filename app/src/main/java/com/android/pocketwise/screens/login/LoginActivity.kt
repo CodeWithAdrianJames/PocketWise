@@ -3,45 +3,67 @@ package com.android.pocketwise.screens.login
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.widget.TextView
 import com.android.customapplication.R
 import com.android.pocketwise.app.PocketWise
-import com.android.pocketwise.data.models.UserInfo
+import com.android.pocketwise.screens.budgetsetup.BudgetSetupActivity
 import com.android.pocketwise.screens.dashboard.DashboardActivity
+import com.android.pocketwise.screens.register.RegisterActivity
 import com.android.pocketwise.utils.getEditTextValue
 import com.android.pocketwise.utils.showToast
 
-class LoginActivity : Activity() {
+class LoginActivity : Activity(), LoginContract.View {
+
+    private lateinit var presenter: LoginContract.Presenter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        val buttonLogin = findViewById<Button>(R.id.loginButton)
+        val app = application as PocketWise
 
-        buttonLogin.setOnClickListener {
-            val emailInput = getEditTextValue(R.id.etEmail)
-            val passwordInput = getEditTextValue(R.id.etPassword)
-
-            if (emailInput.isNotEmpty() && passwordInput.isNotEmpty()) {
-                val myApplication = application as PocketWise
-
-                // input validation og comparison
-                if (emailInput.equals(myApplication.username, ignoreCase = true)
-                    && passwordInput.equals(myApplication.password, ignoreCase = true)) {
-
-                    val userInfo = UserInfo(username = emailInput, password = passwordInput)
-                    myApplication.setUserInfo(userInfo)
-
-                    startActivity(Intent(this, DashboardActivity::class.java))
-                    showToast("Login successful!")
-
-                    finish()
-                } else {
-                    showToast("Login failed! Invalid credentials.")
-                }
+        if (app.prefsManager.isLoggedIn()) {
+            if (app.prefsManager.isBudgetSet()) {
+                navigateToDashboard()
             } else {
-                showToast("Fields must not be empty")
+                navigateToBudgetSetup()
             }
+            return
         }
+
+        presenter = LoginPresenter(this, app.prefsManager)
+
+        findViewById<android.widget.Button>(R.id.loginButton).setOnClickListener {
+            presenter.onLoginClicked(
+                getEditTextValue(R.id.etEmail),
+                getEditTextValue(R.id.etPassword)
+            )
+        }
+
+        findViewById<TextView>(R.id.tvRegisterLink).setOnClickListener {
+            presenter.onRegisterClicked()
+        }
+    }
+
+    override fun showLoginSuccessMessage() = showToast("Welcome back!")
+
+    override fun showLoginErrorMessage() =
+        showToast("Invalid email or password.")
+
+    override fun showEmptyFieldsError() =
+        showToast("Please fill in all fields.")
+
+    override fun navigateToDashboard() {
+        startActivity(Intent(this, DashboardActivity::class.java))
+        finish()
+    }
+
+    override fun navigateToBudgetSetup() {
+        startActivity(Intent(this, BudgetSetupActivity::class.java))
+        finish()
+    }
+
+    override fun navigateToRegisterScreen() {
+        startActivity(Intent(this, RegisterActivity::class.java))
     }
 }

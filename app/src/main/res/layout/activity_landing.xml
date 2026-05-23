@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:fillViewport="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="600dp"
+        android:padding="32dp">
+
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="16dp"
+            android:padding="0dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/logo" />
+
+        <!-- White card container -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ivLogo"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_white_card"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <!-- Headline -->
+            <TextView
+                android:id="@+id/tvHeadline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Stop wondering where your allowance went."
+                android:textColor="#1A1A1A"
+                android:textSize="28sp"
+                android:lineSpacingMultiplier="1.15"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-condensed" />
+
+            <!-- Accent tagline -->
+            <TextView
+                android:id="@+id/tvTagline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Start tracking it."
+                android:textColor="#CCFF00"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-condensed" />
+
+            <!-- Divider -->
+            <View
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="20dp"
+                android:background="#CCFF00" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Track expenses, set budgets, and take control of your money — all in one place."
+                android:textColor="#888888"
+                android:textSize="14sp"
+                android:lineSpacingMultiplier="1.6"
+                android:fontFamily="sans-serif-light" />
+
+            <!-- Get Started button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnGetStarted"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/chip_background_selected"
+                android:text="Get Started"
+                android:textColor="#1A1A1A"
+                android:textSize="15sp"
+                android:textAllCaps="false"
+                android:letterSpacing="0.03"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+            <TextView
+                android:id="@+id/tvLoginLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Already have an account? Log in"
+                android:textColor="#888888"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:fontFamily="sans-serif" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+</ScrollView>

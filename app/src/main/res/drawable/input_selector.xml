@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/input_selector.xml — use this as the EditText background -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true"  android:drawable="@drawable/input_background_focused" />
+    <item android:drawable="@drawable/input_background" />
+</selector>

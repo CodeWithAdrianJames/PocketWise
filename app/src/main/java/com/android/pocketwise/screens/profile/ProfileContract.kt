@@ -1,13 +1,22 @@
 package com.android.pocketwise.screens.profile
 
 interface ProfileContract {
+
     interface View {
-        fun displayProfileData(name: String, email: String)
-        fun navigateToDashboard(name: String, email: String)
+        fun displayProfileData(
+            firstName: String,
+            lastName: String,
+            email: String,
+            weeklyBudget: Double
+        )
+        fun showMessage(message: String)
+        fun navigateToLogin()
     }
 
     interface Presenter {
-        fun loadProfileData(name: String?, email: String?)
-        fun onBackClicked()
+        fun loadProfileData()
+        fun onSaveProfile(firstName: String, lastName: String)
+        fun onUpdateBudget(amountText: String)
+        fun onLogoutClicked()
     }
 }

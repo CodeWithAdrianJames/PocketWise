@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icon badge background for the "Today's spend" stat card.
+    Soft warm green tint — clearly in the app's green family but light enough
+    not to compete with the emoji icon on top.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#E4F5DF" />
+    <corners android:radius="13dp" />
+</shape>

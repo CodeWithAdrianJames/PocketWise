@@ -14,20 +14,20 @@
         tools:targetApi="31">
 
         <activity
-            android:name="com.android.pocketwise.screens.profile.ProfileActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.android.pocketwise.screens.dashboard.DashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.android.pocketwise.screens.login.LoginActivity"
+            android:name="com.android.pocketwise.screens.landing.LandingActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name="com.android.pocketwise.screens.login.LoginActivity" />
+        <activity android:name="com.android.pocketwise.screens.register.RegisterActivity" />
+        <activity android:name="com.android.pocketwise.screens.budgetsetup.BudgetSetupActivity" />
+        <activity android:name="com.android.pocketwise.screens.dashboard.DashboardActivity" />
+        <activity android:name="com.android.pocketwise.screens.addexpense.AddExpenseActivity" />
+        <activity android:name="com.android.pocketwise.screens.profile.ProfileActivity" />
+
     </application>
 </manifest>

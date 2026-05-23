@@ -1,24 +1,33 @@
 package com.android.pocketwise.screens.login
 
-import com.android.pocketwise.data.repositories.LoginModel
+import com.android.pocketwise.data.local.PrefsManager
+import com.android.pocketwise.utils.PasswordUtils
 
 class LoginPresenter(
     private val view: LoginContract.View,
-    private val model: LoginModel
+    private val prefs: PrefsManager
 ) : LoginContract.Presenter {
 
-    override fun setRegisteredCredentials(name: String?, email: String?, password: String?) {
-        model.saveCredentials(name, email, password)
-    }
+    override fun onLoginClicked(email: String, password: String) {
+        if (email.isEmpty() || password.isEmpty()) {
+            view.showEmptyFieldsError()
+            return
+        }
 
-    override fun onLoginClicked(inputEmail: String, inputPassword: String) {
-        if (model.validate(inputEmail, inputPassword)) {
+        val user = prefs.getUser()
+
+        if (user != null
+            && user.email.equals(email, ignoreCase = true)
+            && PasswordUtils.verify(password, user.passwordHash)
+        ) {
+            prefs.setLoggedIn(true)
             view.showLoginSuccessMessage()
-            view.navigateToDashboard(
-                model.registeredName,
-                model.registeredEmail,
-                model.registeredPassword
-            )
+
+            if (prefs.isBudgetSet()) {
+                view.navigateToDashboard()
+            } else {
+                view.navigateToBudgetSetup()
+            }
         } else {
             view.showLoginErrorMessage()
         }

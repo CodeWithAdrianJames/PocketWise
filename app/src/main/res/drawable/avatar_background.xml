@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Avatar circle background on the dark header.
+    Soft green fill that sits harmoniously on the gradient —
+    matches the app's primary color family.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#B3DBA8" />
+</shape>

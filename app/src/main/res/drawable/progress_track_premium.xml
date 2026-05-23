@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Track (background) for the budget progress bar on the dark header.
+    Low-opacity white so it reads as a subtle groove without competing with the fill.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#30FFFFFF" />
+    <corners android:radius="6dp" />
+</shape>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Elevated white card for quick-stat tiles.
+    Pure white fill, large corner radius (22dp) for a modern rounded-card look.
+    Elevation/shadow is handled via CardView in Java or via the View's elevation attr;
+    this drawable provides the background shape only.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="22dp" />
+</shape>

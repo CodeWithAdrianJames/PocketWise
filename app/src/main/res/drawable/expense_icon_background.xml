@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/expense_icon_background.xml
+     Use backgroundTint in code to set the category color:
+       Food        → #FFF0CC
+       Transport   → #CCE8FF
+       Shopping    → #FFDDE8
+       Health      → #CCFFE8
+       Default     → #F4F5F9
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="14dp" />
+    <solid android:color="#F4F5F9" />
+</shape>
